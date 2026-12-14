@@ -1,0 +1,35 @@
+# Checks every cask in this tap on each push to main and each pull request:
+# `brew style` for syntax and style, `brew audit` for the cask's stanzas, its download and its checksum.
+# The download must exist before the cask that names it is pushed, so publish the release first.
+name: brew audit
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash -xeuo pipefail {0}
+
+jobs:
+  audit:
+    runs-on: macos-26
+    permissions:
+      contents: read
+    steps:
+      # Sets up Homebrew and taps this repository's checkout as prdanvil/tap.
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check style
+        run: brew style prdanvil/tap
+
+      - name: Audit the casks
+        run: brew audit --cask --strict --online --tap prdanvil/tap

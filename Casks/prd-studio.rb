@@ -1,6 +1,6 @@
 cask "prd-studio" do
-  version "0.4.0"
-  sha256 "32eb1ca3088de17d15f3ed185abc71d3027be3e5e28867d334ae5bb13af1bc22"
+  version "0.5.0"
+  sha256 "2e54267d37853e877cbafe2e2b51be03c49f315680bbae711cb9f46604fe57b9"
 
   url "https://github.com/PRDAnvil/homebrew-tap/releases/download/v#{version}/PRDStudio.dmg"
   name "PRD Studio"
